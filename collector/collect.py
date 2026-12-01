@@ -220,7 +220,11 @@ def psk_files():
     now = dt.datetime.now(dt.timezone.utc)
     files = []
     for m in {(now.year, now.month), ((now.replace(day=1) - dt.timedelta(days=1)).year, (now.replace(day=1) - dt.timedelta(days=1)).month)}:
-        idx = http(f'https://pskreporter.info/csv/{m[0]}/{m[1]:02d}/', timeout=60)
+        try:
+            idx = http(f'https://pskreporter.info/csv/{m[0]}/{m[1]:02d}/', timeout=60)
+        except urllib.error.HTTPError as e:
+            if e.code == 404: log(f'PSK: no folder for {m[0]}-{m[1]:02d} yet'); continue   # new month starts empty
+            raise
         for name in set(re.findall(r'(\d{8}T\d{6}_(?:even|odd)\.tsv\.gz)', idx)):
             t = dt.datetime.strptime(name[:15], '%Y%m%dT%H%M%S').replace(tzinfo=dt.timezone.utc)
             files.append((t, name, f'https://pskreporter.info/csv/{m[0]}/{m[1]:02d}/{name}'))
@@ -531,6 +535,8 @@ def net_utc_date(n):
 def build():
     hi = load('hi_licensees.json', {})
     fstate = fcc_state()
+    if not fstate:   # without the FCC lookup, hams would be misclassified -> keep the last good page instead
+        raise RuntimeError('FCC cache missing - page not rebuilt this time')
     rbn = load('rbn.json', {'rows': [], 'portable': {}})
     start = TODAY - dt.timedelta(days=WINDOW_DAYS - 1)
     MODES = {'cw': 0, 'data': 1, 'voice': 2, 'unk': 3}
