@@ -6,14 +6,15 @@ name: Update net check-ins
 # the afternoon and evening nets are saved before the reset.
 on:
   schedule:
-    # UTC times: 03:30, 05:00, 06:30, 08:15, 09:15 = 5:30 pm, 7:00 pm, 8:30 pm, 10:15 pm, 11:15 pm HST
+    # UTC times: 20:30, 23:30 = 10:30 am, 1:30 pm HST (after the morning and noon nets)
+    #            03:30, 05:00, 06:30, 08:15, 09:15 = 5:30 pm, 7:00 pm, 8:30 pm, 10:15 pm, 11:15 pm HST
+    - cron: '30 20 * * *'
+    - cron: '30 23 * * *'
     - cron: '30 3 * * *'
     - cron: '0 5 * * *'
     - cron: '30 6 * * *'
     - cron: '15 8 * * *'
     - cron: '15 9 * * *'
-    - cron: '30 20 * * *'
-    - cron: '30 23 * * *'
   workflow_dispatch: {}
 
 permissions:
