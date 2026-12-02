@@ -233,7 +233,7 @@ details{margin-top:16px} summary{cursor:pointer;font-weight:600}
       <table>
         <thead><tr><th>Achievement</th><th>Earned for</th><th>Levels</th></tr></thead>
         <tbody>
-          <tr><td><b>E Komo Mai – Welcome</b></td><td>First recorded day on the air</td><td>One time</td></tr>
+          <tr><td><b>E Komo Mai – Welcome</b></td><td>Being on the air in Hawaii: the first active day recorded from December 1, 2026 on</td><td>One time</td></tr>
           <tr><td><b>Consecutive Days</b></td><td>Active days in a row, without a gap</td><td>7, 30, then every 30 days (60, 90 …)</td></tr>
           <tr><td><b>On the Air</b></td><td>Total active days</td><td>25, 50, 100, then every 100 (200, 300 …)</td></tr>
           <tr><td><b>Net Regular</b></td><td>Total net check-ins</td><td>25, 50, 100, then every 100 (200, 300 …)</td></tr>
@@ -510,7 +510,7 @@ details{margin-top:16px} summary{cursor:pointer;font-weight:600}
     const def = AW[a[0]], col = def.color, ink = def.ink, A = ACH.calls[call];
     const name = (A && A.n) ? esc(A.n.toUpperCase()) : '';
     const title = a[0] === 'welcome' ? 'E Komo Mai' : `${def.name} ${fmt(a[1])}`;
-    const sub = a[0] === 'welcome' ? 'for the first recorded day on the air in Hawaii' : `for reaching ${fmt(a[1])} ${unitFor(def, a[1])}`;
+    const sub = a[0] === 'welcome' ? 'for being on the air in Hawaii' : `for reaching ${fmt(a[1])} ${unitFor(def, a[1])}`;
     const no = certNo(call, a);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" font-family="Georgia, 'Times New Roman', serif">
       <rect width="1100" height="850" fill="#fbf7ee"/>
