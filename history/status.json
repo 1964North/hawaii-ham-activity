@@ -5,30 +5,30 @@
  },
  "net40": {
   "note": "48 nets on the log pages, 209 stored",
-  "updated": "2026-12-09T08:26+00:00"
+  "updated": "2026-12-09T09:40+00:00"
  },
  "optout": {
   "note": "0 callsign(s) hidden, 0 name(s) hidden",
-  "updated": "2026-12-09T08:26+00:00"
+  "updated": "2026-12-09T09:42+00:00"
  },
  "pota": {
-  "note": "102 parks, 2699 activations",
-  "updated": "2026-12-09T01:40+00:00"
+  "note": "102 parks, 2700 activations",
+  "updated": "2026-12-09T09:41+00:00"
  },
  "pota_hunter": {
-  "note": "122 profiles, +12 new QSOs",
-  "updated": "2026-12-09T01:41+00:00"
+  "note": "122 profiles, +5 new QSOs",
+  "updated": "2026-12-09T09:42+00:00"
  },
  "psk": {
-  "note": "294 archive files processed",
-  "updated": "2026-12-09T01:39+00:00"
+  "note": "296 archive files processed",
+  "updated": "2026-12-09T09:41+00:00"
  },
  "rbn": {
   "note": "through 2026-12-08",
-  "updated": "2026-12-09T01:38+00:00"
+  "updated": "2026-12-09T09:40+00:00"
  },
  "sota": {
   "note": "261 activations",
-  "updated": "2026-12-09T01:41+00:00"
+  "updated": "2026-12-09T09:42+00:00"
  }
 }
